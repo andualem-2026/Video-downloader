@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Downloader</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    input { width: 100%; padding: 12px; font-size: 16px; box-sizing: border-box; }
+    button { width: 100%; padding: 12px; font-size: 16px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h2>Video Downloader</h2>
+  <input id="link" placeholder="Paste video link here">
+  <button onclick="go()">Download</button>
+  <script>
+    function go() {
+      const url = document.getElementById('link').value.trim();
+      if (!url) return;
+      window.location = '/download?url=' + encodeURIComponent(url);
+    }
+  </script>
+</body>
+</html>
